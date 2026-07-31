@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes Search Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Simple RAG project</p>
+        <h1>Notes Search Assistant</h1>
+      </div>
+      <button id="seedBtn" class="secondary-btn" type="button">Add demo notes</button>
+    </header>
+
+    <section class="workspace">
+      <form id="noteForm" class="panel note-form">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CRUD notes</p>
+            <h2 id="formHeading">Create note</h2>
+          </div>
+          <button id="cancelEditBtn" class="link-btn hidden" type="button">Cancel edit</button>
+        </div>
+
+        <input id="noteId" type="hidden">
+
+        <label for="titleInput">Title</label>
+        <input id="titleInput" type="text" placeholder="Example: AWS deployment plan" required>
+
+        <label for="contentInput">Note</label>
+        <textarea id="contentInput" rows="9" placeholder="Write your note here..." required></textarea>
+
+        <label for="tagsInput">Tags</label>
+        <input id="tagsInput" type="text" placeholder="aws, cloud, devops">
+
+        <button id="saveBtn" class="primary-btn" type="submit">Save note</button>
+      </form>
+
+      <section class="panel search-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Retrieve + summarize</p>
+            <h2>Ask your notes</h2>
+          </div>
+          <span id="noteCount" class="count-pill">0 notes</span>
+        </div>
+
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder='Try: "Show notes related to AWS"'>
+          <button id="searchBtn" class="primary-btn" type="button">Search</button>
+        </div>
+
+        <article class="summary-box">
+          <p class="eyebrow">AI summary</p>
+          <p id="summaryText">Search a topic to generate a short summary from your matching notes.</p>
+        </article>
+
+        <div class="results-head">
+          <h3 id="resultsHeading">All notes</h3>
+          <button id="clearAllBtn" class="danger-btn" type="button">Clear all</button>
+        </div>
+
+        <div id="notesList" class="notes-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
